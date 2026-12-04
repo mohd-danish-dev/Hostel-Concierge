@@ -5,7 +5,11 @@ A multi-agent concierge for a fictional hostel. An **orchestrator** talks to the
 **guest approval**, and all safety rules are enforced **in code**. Plain Python, our own agent loop, **LLM-agnostic**
 (Ollama/phi3 by default; OpenAI, Gemini, Claude by changing `.env`).
 
-**Demo video (3-4 min):** https://youtu.be/M0zSZG6Io2A
+## Demo
+
+[![Hostel Concierge demo video](https://img.youtube.com/vi/M0zSZG6Io2A/maxresdefault.jpg)](https://youtu.be/M0zSZG6Io2A)
+
+Click the image to watch the 3-4 minute demo on YouTube: R3 with an approval, R5 using both specialists, and a limit stopping a loop.
 
 ## Quick start (macOS)
 
