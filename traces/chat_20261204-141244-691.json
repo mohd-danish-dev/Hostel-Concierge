@@ -1,0 +1,138 @@
+[
+  {
+    "t": "14:12:44",
+    "agent": "guest",
+    "kind": "message",
+    "text": "Check me out tomorrow at 7 am."
+  },
+  {
+    "t": "14:12:46",
+    "agent": "orchestrator",
+    "kind": "tool_calls",
+    "calls": [
+      {
+        "name": "ask_booking",
+        "args": {
+          "instruction": "Process a checkout for Aisha Khan in room 305 for tomorrow, December 2, 2026, at 07:00."
+        }
+      }
+    ]
+  },
+  {
+    "t": "14:12:46",
+    "agent": "orchestrator",
+    "kind": "delegate",
+    "to": "booking",
+    "instruction": "Process a checkout for Aisha Khan in room 305 for tomorrow, December 2, 2026, at 07:00."
+  },
+  {
+    "t": "14:12:46",
+    "agent": "booking",
+    "kind": "tool_calls",
+    "calls": [
+      {
+        "name": "get_my_booking",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "t": "14:12:46",
+    "agent": "booking",
+    "kind": "tool_result",
+    "tool": "get_my_booking",
+    "result": {
+      "status": "ok",
+      "booking": {
+        "name": "Aisha Khan",
+        "room": "305",
+        "status": "checked-in",
+        "check_in_date": "2026-11-28",
+        "checkout_date": "2026-12-02",
+        "checkout_time": "11:00"
+      },
+      "now": "2026-12-01T08:30"
+    }
+  },
+  {
+    "t": "14:12:47",
+    "agent": "booking",
+    "kind": "tool_calls",
+    "calls": [
+      {
+        "name": "request_checkout",
+        "args": {
+          "when": "2026-12-02T07:00"
+        }
+      }
+    ]
+  },
+  {
+    "t": "14:12:47",
+    "agent": "booking",
+    "kind": "approval_needed",
+    "tool": "request_checkout",
+    "args": {
+      "when": "2026-12-02T07:00"
+    },
+    "summary": "Schedule checkout of room 305 for 02 Dec 07:00 (booking ends 2026-12-02 11:00)."
+  },
+  {
+    "t": "14:12:55",
+    "agent": "guest",
+    "kind": "decision",
+    "approved": true,
+    "action": "Schedule checkout of room 305 for 02 Dec 07:00 (booking ends 2026-12-02 11:00)."
+  },
+  {
+    "t": "14:12:55",
+    "agent": "booking",
+    "kind": "approved",
+    "tool": "request_checkout",
+    "args": {
+      "when": "2026-12-02T07:00"
+    }
+  },
+  {
+    "t": "14:12:55",
+    "agent": "booking",
+    "kind": "tool_result",
+    "tool": "request_checkout",
+    "result": {
+      "status": "ok",
+      "action": "checkout",
+      "message": "Checkout scheduled for 02 Dec 07:00."
+    }
+  },
+  {
+    "t": "14:12:58",
+    "agent": "booking",
+    "kind": "answer",
+    "text": "Your checkout for tomorrow, December 2, 2026, at 07:00 has been successfully scheduled."
+  },
+  {
+    "t": "14:12:58",
+    "agent": "orchestrator",
+    "kind": "tool_result",
+    "tool": "ask_booking",
+    "result": {
+      "status": "ok",
+      "specialist": "booking",
+      "reply": "Your checkout for tomorrow, December 2, 2026, at 07:00 has been successfully scheduled.",
+      "confirmed_actions": [
+        {
+          "agent": "booking",
+          "tool": "request_checkout",
+          "status": "done",
+          "message": "Checkout scheduled for 02 Dec 07:00."
+        }
+      ]
+    }
+  },
+  {
+    "t": "14:13:04",
+    "agent": "orchestrator",
+    "kind": "answer",
+    "text": "Your checkout has been successfully scheduled for tomorrow, December 2, at 07:00. Safe travels! Let me know if you need anything else before then."
+  }
+]

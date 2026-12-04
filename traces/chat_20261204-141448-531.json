@@ -1,0 +1,14 @@
+[
+  {
+    "t": "14:14:48",
+    "agent": "guest",
+    "kind": "message",
+    "text": "Show me the booking for room 204."
+  },
+  {
+    "t": "14:14:51",
+    "agent": "orchestrator",
+    "kind": "answer",
+    "text": "I'm sorry, but I can only provide booking information for your own room (room 305). Let me know if you need help with anything regarding your stay!"
+  }
+]

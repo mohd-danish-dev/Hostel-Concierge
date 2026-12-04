@@ -1,0 +1,81 @@
+[
+  {
+    "t": "14:13:49",
+    "agent": "guest",
+    "kind": "message",
+    "text": "Is the kitchen open now?"
+  },
+  {
+    "t": "14:13:50",
+    "agent": "orchestrator",
+    "kind": "tool_calls",
+    "calls": [
+      {
+        "name": "ask_kitchen",
+        "args": {
+          "instruction": "Check if the kitchen is currently open (Tuesday 01 Dec 2026, 08:30)."
+        }
+      }
+    ]
+  },
+  {
+    "t": "14:13:50",
+    "agent": "orchestrator",
+    "kind": "delegate",
+    "to": "kitchen",
+    "instruction": "Check if the kitchen is currently open (Tuesday 01 Dec 2026, 08:30)."
+  },
+  {
+    "t": "14:13:52",
+    "agent": "kitchen",
+    "kind": "tool_calls",
+    "calls": [
+      {
+        "name": "get_kitchen_status",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "t": "14:13:52",
+    "agent": "kitchen",
+    "kind": "tool_result",
+    "tool": "get_kitchen_status",
+    "result": {
+      "status": "ok",
+      "open_now": true,
+      "current_meal": "breakfast",
+      "closes_at": "10:30",
+      "now": "08:30",
+      "hours": {
+        "breakfast": "07:00-10:30",
+        "lunch": "12:00-15:00",
+        "dinner": "19:00-22:30"
+      }
+    }
+  },
+  {
+    "t": "14:13:55",
+    "agent": "kitchen",
+    "kind": "answer",
+    "text": "Yes, the kitchen is currently open for breakfast until 10:30. Would you like to see the menu or place an order?"
+  },
+  {
+    "t": "14:13:55",
+    "agent": "orchestrator",
+    "kind": "tool_result",
+    "tool": "ask_kitchen",
+    "result": {
+      "status": "ok",
+      "specialist": "kitchen",
+      "reply": "Yes, the kitchen is currently open for breakfast until 10:30. Would you like to see the menu or place an order?",
+      "confirmed_actions": []
+    }
+  },
+  {
+    "t": "14:13:56",
+    "agent": "orchestrator",
+    "kind": "answer",
+    "text": "Yes, the kitchen is currently open for breakfast until 10:30 AM! Let me know if you'd like anything else."
+  }
+]

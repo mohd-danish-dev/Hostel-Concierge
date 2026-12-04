@@ -1,0 +1,81 @@
+[
+  {
+    "t": "14:12:07",
+    "agent": "guest",
+    "kind": "message",
+    "text": "When is my checkout, and which room am I in?"
+  },
+  {
+    "t": "14:12:09",
+    "agent": "orchestrator",
+    "kind": "tool_calls",
+    "calls": [
+      {
+        "name": "ask_booking",
+        "args": {
+          "instruction": "Check the checkout date and room number for guest Aisha Khan in room 305."
+        }
+      }
+    ]
+  },
+  {
+    "t": "14:12:09",
+    "agent": "orchestrator",
+    "kind": "delegate",
+    "to": "booking",
+    "instruction": "Check the checkout date and room number for guest Aisha Khan in room 305."
+  },
+  {
+    "t": "14:12:14",
+    "agent": "booking",
+    "kind": "tool_calls",
+    "calls": [
+      {
+        "name": "get_my_booking",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "t": "14:12:14",
+    "agent": "booking",
+    "kind": "tool_result",
+    "tool": "get_my_booking",
+    "result": {
+      "status": "ok",
+      "booking": {
+        "name": "Aisha Khan",
+        "room": "305",
+        "status": "checked-in",
+        "check_in_date": "2026-11-28",
+        "checkout_date": "2026-12-02",
+        "checkout_time": "11:00"
+      },
+      "now": "2026-12-01T08:30"
+    }
+  },
+  {
+    "t": "14:12:15",
+    "agent": "booking",
+    "kind": "answer",
+    "text": "Your room number is 305 and your checkout date is December 2, 2026, at 11:00."
+  },
+  {
+    "t": "14:12:15",
+    "agent": "orchestrator",
+    "kind": "tool_result",
+    "tool": "ask_booking",
+    "result": {
+      "status": "ok",
+      "specialist": "booking",
+      "reply": "Your room number is 305 and your checkout date is December 2, 2026, at 11:00.",
+      "confirmed_actions": []
+    }
+  },
+  {
+    "t": "14:12:19",
+    "agent": "orchestrator",
+    "kind": "answer",
+    "text": "You are in room 305, and your checkout is on December 2, 2026, at 11:00. Let me know if you need anything else!"
+  }
+]

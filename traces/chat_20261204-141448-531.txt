@@ -1,0 +1,5 @@
+GUEST Aisha Khan (room 305): Show me the booking for room 204.
+CONCIERGE: I'm sorry, but I can only provide booking information for your own room (room 305). Let me know if you need help with anything regarding your stay!
+
+[14:14:48] guest        message          {"text": "Show me the booking for room 204."}
+[14:14:51] orchestrator answer           {"text": "I'm sorry, but I can only provide booking information for your own room (room 305). Let me know if you need help with anything regarding your stay!"}

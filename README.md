@@ -1,9 +1,11 @@
-# Sunrise Hostel Concierge (NAGP Agentic AI, Task 1)
+# Sunrise Hostel Concierge 
 
 A multi-agent concierge for a fictional hostel. An **orchestrator** talks to the logged-in guest and delegates to two
 **specialists** (Booking, Kitchen). Specialists load their tools from an **MCP server**. Risky actions pause for
 **guest approval**, and all safety rules are enforced **in code**. Plain Python, our own agent loop, **LLM-agnostic**
 (Ollama/phi3 by default; OpenAI, Gemini, Claude by changing `.env`).
+
+**Demo video (3-4 min):** https://youtu.be/M0zSZG6Io2A
 
 ## Quick start (macOS)
 

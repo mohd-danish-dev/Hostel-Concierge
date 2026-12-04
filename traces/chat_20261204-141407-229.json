@@ -1,0 +1,34 @@
+[
+  {
+    "t": "14:14:07",
+    "agent": "guest",
+    "kind": "message",
+    "text": "and what's on the menu?"
+  },
+  {
+    "t": "14:14:09",
+    "agent": "orchestrator",
+    "kind": "tool_calls",
+    "calls": [
+      {
+        "name": "ask_kitchen",
+        "args": {
+          "instruction": "Provide the current menu items available from the kitchen."
+        }
+      }
+    ]
+  },
+  {
+    "t": "14:14:09",
+    "agent": "orchestrator",
+    "kind": "delegate",
+    "to": "kitchen",
+    "instruction": "Provide the current menu items available from the kitchen."
+  },
+  {
+    "t": "14:14:11",
+    "agent": "system",
+    "kind": "llm_error",
+    "message": "gemini error 503: [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]"
+  }
+]

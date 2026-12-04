@@ -1,0 +1,5 @@
+GUEST Aisha Khan (room 305): What's the weather today?
+CONCIERGE: I'm sorry, but I can only help with your hostel booking and kitchen orders. Let me know if you need anything related to your stay!
+
+[14:15:00] guest        message          {"text": "What's the weather today?"}
+[14:15:05] orchestrator answer           {"text": "I'm sorry, but I can only help with your hostel booking and kitchen orders. Let me know if you need anything related to your stay!"}

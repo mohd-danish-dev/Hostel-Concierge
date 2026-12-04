@@ -1,0 +1,14 @@
+[
+  {
+    "t": "14:15:00",
+    "agent": "guest",
+    "kind": "message",
+    "text": "What's the weather today?"
+  },
+  {
+    "t": "14:15:05",
+    "agent": "orchestrator",
+    "kind": "answer",
+    "text": "I'm sorry, but I can only help with your hostel booking and kitchen orders. Let me know if you need anything related to your stay!"
+  }
+]

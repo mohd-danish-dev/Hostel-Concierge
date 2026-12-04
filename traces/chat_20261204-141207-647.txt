@@ -1,0 +1,11 @@
+GUEST Aisha Khan (room 305): When is my checkout, and which room am I in?
+CONCIERGE: You are in room 305, and your checkout is on December 2, 2026, at 11:00. Let me know if you need anything else!
+
+[14:12:07] guest        message          {"text": "When is my checkout, and which room am I in?"}
+[14:12:09] orchestrator tool_calls       {"calls": [{"name": "ask_booking", "args": {"instruction": "Check the checkout date and room number for guest Aisha Khan in room 305."}}]}
+[14:12:09] orchestrator delegate         {"to": "booking", "instruction": "Check the checkout date and room number for guest Aisha Khan in room 305."}
+[14:12:14] booking      tool_calls       {"calls": [{"name": "get_my_booking", "args": {}}]}
+[14:12:14] booking      tool_result      {"tool": "get_my_booking", "result": {"status": "ok", "booking": {"name": "Aisha Khan", "room": "305", "status": "checked-in", "check_in_date": "2026-11-28", "checkout_date": "2026-12-02", "checkout_time": "11:00"}, "now": "2026-12-01T08:30"}}
+[14:12:15] booking      answer           {"text": "Your room number is 305 and your checkout date is December 2, 2026, at 11:00."}
+[14:12:15] orchestrator tool_result      {"tool": "ask_booking", "result": {"status": "ok", "specialist": "booking", "reply": "Your room number is 305 and your checkout date is December 2, 2026, at 11:00.", "confirmed_actions": []}}
+[14:12:19] orchestrator answer           {"text": "You are in room 305, and your checkout is on December 2, 2026, at 11:00. Let me know if you need anything else!"}
