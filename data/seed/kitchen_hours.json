@@ -1,0 +1,8 @@
+{
+  "timezone_note": "Local hostel time",
+  "meals": [
+    {"meal": "breakfast", "open": "07:00", "close": "10:30"},
+    {"meal": "lunch", "open": "12:00", "close": "15:00"},
+    {"meal": "dinner", "open": "19:00", "close": "22:30"}
+  ]
+}

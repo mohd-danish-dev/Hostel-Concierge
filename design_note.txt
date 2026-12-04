@@ -1,0 +1,10 @@
+Design note - Hostel Concierge
+1. Why not one agent: each specialist gets only its own 3 tools, so Kitchen can never check anyone out. Smaller prompts also suit small models.
+   Delegation: SpecialistTool in core/agent_loop.py. The orchestrator's only tools are ask_booking and ask_kitchen (agents/concierge.py).
+   One agent would work for 6 tools, but with weaker safety and it would not scale to more areas.
+2. Enforced in code: allowlist.yaml limits each agent's MCP tools; approvals.yaml pauses the chat until Approve/Reject;
+   guest_id is injected from the session, never from the model; limits.yaml caps model and tool calls per request.
+   A prompt is only a request: models can misread or ignore it, or be talked out of it. Code can't.
+3. Tests (pytest, scripted fake LLM): test_allowlist, test_approval (no change before approval), test_limits (loops stopped),
+   test_context (other rooms blocked, R5 both specialists), test_rules (closed, out of stock, not found, not checked in).
+   Real model: app/run_reference_prompts.py saves R1-R7 traces to traces/.

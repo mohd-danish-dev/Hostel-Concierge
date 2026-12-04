@@ -1,0 +1,10 @@
+# Per guest request (one guest message, including any approval pause/resume).
+# Hitting any limit stops the request with a clear message.
+model_calls:          # max LLM calls per agent per request
+  orchestrator: 6
+  booking: 5
+  kitchen: 5
+tool_calls:           # max runs of each tool per request (specialists count as tools)
+  default: 3
+  ask_booking: 2
+  ask_kitchen: 2

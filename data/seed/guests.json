@@ -1,0 +1,7 @@
+[
+  {"guest_id": "G001", "name": "Aisha Khan", "room": "305", "check_in_date": "2026-11-28", "checkout_date": "2026-12-02", "checkout_time": "11:00", "status": "checked-in"},
+  {"guest_id": "G002", "name": "Ben Turner", "room": "204", "check_in_date": "2026-11-29", "checkout_date": "2026-12-04", "checkout_time": "11:00", "status": "checked-in"},
+  {"guest_id": "G003", "name": "Chen Wei", "room": "112", "check_in_date": "2026-11-25", "checkout_date": "2026-11-30", "checkout_time": "11:00", "status": "checked-out"},
+  {"guest_id": "G004", "name": "Diego Alvarez", "room": "410", "check_in_date": "2026-12-03", "checkout_date": "2026-12-06", "checkout_time": "11:00", "status": "booked"},
+  {"guest_id": "G005", "name": "Emma Schulz", "room": "218", "check_in_date": "2026-12-01", "checkout_date": "2026-12-05", "checkout_time": "11:00", "status": "booked"}
+]

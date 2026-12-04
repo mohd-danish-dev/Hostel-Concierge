@@ -1,0 +1,11 @@
+# Which MCP tools each specialist may load and call. Enforced in code (core/mcp_client.py + core/agent_loop.py).
+booking:
+  - get_my_booking
+  - request_check_in
+  - request_checkout
+kitchen:
+  - get_menu
+  - get_kitchen_status
+  - place_order
+# The orchestrator has NO MCP tools. It only gets the two specialists as tools.
+orchestrator: []

@@ -1,0 +1,6 @@
+# Tools listed here PAUSE the whole conversation until the guest clicks Approve or Reject.
+# Enforced in code by the approval gate in core/agent_loop.py, not by the prompt.
+require_approval:
+  - request_check_in
+  - request_checkout
+  - place_order
